@@ -1,0 +1,45 @@
+<div class="user-list-container">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white">
+      <h4><i class="pi pi-user me-2"></i> Kullanıcı Bilgileri</h4>
+      <div class="search-container">
+        <i class="pi pi-search search-icon"></i>
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="İsme göre ara..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()">
+      </div>
+    </div>
+    
+
+    <p-table 
+      [value]="filteredUsers" 
+      styleClass="p-datatable-striped p-datatable-hover"
+      [tableStyle]="{'width': '100%'}"
+      [rows]="7"
+      [paginator]="true">
+      
+      <ng-template pTemplate="header">
+        <tr>
+          <th>İSİM</th>
+          <th>E-POSTA</th>
+          <th>ADRES</th>
+          <th>ŞİRKET</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-user>
+        <tr (click)="onRowClick(user.id)" style="cursor: pointer;">
+          <td class="fw-semibold">{{ user.name }}</td>
+          <td>
+            <a href="mailto:{{ user.email }}" class="email-link" (click)="$event.stopPropagation()">{{ user.email }}</a>
+          </td>
+          <td>{{ user.address.city }}</td>
+          <td>{{ user.company.name }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
